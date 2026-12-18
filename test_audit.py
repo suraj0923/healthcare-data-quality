@@ -19,3 +19,10 @@ class AuditTests(unittest.TestCase):
         for data in (HEADER, "a,b\n", HEADER+"1,A\n"):
             with self.assertRaises(ValueError):
                 audit(StringIO(data))
+
+    def test_normalized_change(self):
+        from trends import compare
+        def sample(n, count):
+            return dict(rows=n, failed_rows=0, missing_counts={"weight":count})
+        self.assertEqual(compare(sample(100,10),sample(200,30))["review"], ["weight"])
+        self.assertEqual(compare(sample(100,10),sample(200,20))["review"], [])

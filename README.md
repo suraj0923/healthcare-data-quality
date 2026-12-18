@@ -34,4 +34,8 @@ The audit streams rows and stores unique encounter IDs in memory. It does not es
 
 ## Verification and container
 
-Run `python3 -m unittest` in the project environment. Build the aggregate dashboard with `docker build -t portfolio-demo .` and start it with `docker run --rm -p 127.0.0.1:8080:8080 portfolio-demo`. Open http://localhost:8080. The image serves only the saved dashboard. Rerunning the analysis does not update the static snapshot.
+Run `python3 -m unittest` in the project environment. Build the aggregate dashboard with `docker build -t portfolio-demo .` and start it with `docker run --rm -p 127.0.0.1:8080:8080 portfolio-demo`. Open http://localhost:8080. The image serves a browser application and aggregate snapshots. Regenerating analysis files does not automatically refresh the embedded data.
+
+## Batch regression check
+
+Run `python trends.py previous.json current.json` on two audit reports with the same schema. Exit 2 flags a missingness increase of five percentage points or more, or an increase in the number of failed rows. The latter is sensitive to volume. Inspect changes in source coverage before escalating.

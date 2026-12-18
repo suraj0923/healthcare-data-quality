@@ -1,0 +1,26 @@
+# Healthcare CSV quality gate
+
+Should an incoming batch of hospital encounters proceed to analysis? This Python CLI separates blocking row errors from optional fields that warrant review.
+
+## Run
+
+Use Python 3.10+ and extract diabetic_data.csv from [UCI Diabetes 130-US Hospitals](https://doi.org/10.24432/C5230J). No packages required.
+
+```sh
+python3 -m unittest
+python3 audit.py /path/to/diabetic_data.csv > report.json
+```
+
+Exit 0 means the batch passed, 1 means the input could not be processed, and 2 means at least one row failed. Run without redirection to inspect JSON in Terminal.
+
+## Rules
+
+- Reject empty files, malformed row widths and missing or duplicate headers.
+- Flag missing encounter or patient keys, repeated encounter keys after the first occurrence, stays outside 1–14 whole days and outcomes outside NO, <30 and >30.
+- Count each affected row once even if multiple rules fail. Count blanks and question marks separately by column in the missingness profile. Preserve literal None categories.
+
+## Findings
+
+[The full report](report.json) shows zero blocking failures in 101,766 rows. Weight was missing in 98,569 encounters, so using complete cases for a weight analysis would retain only 3,197 rows. Check how these records differ before drawing conclusions.
+
+The audit streams rows and stores unique encounter IDs in memory. It does not establish clinical accuracy or correct source records. JSON contains aggregate counts only.

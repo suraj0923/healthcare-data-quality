@@ -1,0 +1,15 @@
+{
+  "errors": {},
+  "failed_rows": 0,
+  "missing_counts": {
+    "diag_1": 21,
+    "diag_2": 358,
+    "diag_3": 1423,
+    "medical_specialty": 49949,
+    "payer_code": 40256,
+    "race": 2273,
+    "weight": 98569
+  },
+  "passing_rows": 101766,
+  "rows": 101766
+}

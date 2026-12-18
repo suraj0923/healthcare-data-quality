@@ -8,9 +8,9 @@ REQUIRED = {"encounter_id", "patient_nbr", "readmitted", "time_in_hospital"}
 
 
 def audit(stream):
-    reader = csv.DictReader(stream)
+    reader = csv.DictReader(stream, strict=True)
     fields = reader.fieldnames or []
-    if not REQUIRED.issubset(fields) or len(fields) != len(set(fields)):
+    if any(not f.strip() or f != f.strip() for f in fields) or not REQUIRED.issubset(fields) or len(fields) != len(set(fields)):
         raise ValueError("Missing required or duplicate columns")
     errors, missing = Counter(), Counter()
     seen = set()
@@ -39,7 +39,7 @@ def audit(stream):
         errors.update(issues)
     if not total:
         raise ValueError("No encounters")
-    return dict(rows=total, failed_rows=rejected, passing_rows=total-rejected,
+    return dict(schema=sorted(fields), rows=total, failed_rows=rejected, passing_rows=total-rejected,
                 errors=errors, missing_counts=missing)
 
 

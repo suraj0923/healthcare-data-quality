@@ -39,3 +39,7 @@ Run `python3 -m unittest` in the project environment. Build the aggregate dashbo
 ## Batch regression check
 
 Run `python trends.py previous.json current.json` on two audit reports with the same schema. Exit 2 flags a missingness increase of five percentage points or more, or an increase in the number of failed rows. The latter is sensitive to volume. Inspect changes in source coverage before escalating.
+
+### Detect schema changes before comparing batches
+
+Reports now contain sorted column names. A removed optional column must never look like a drop to zero missing values. Regenerate both reports with the current audit tool before running trends.py. Malformed quoting, blank headers and padded headers stop processing. Only use non-sensitive column names.

@@ -26,3 +26,14 @@ class AuditTests(unittest.TestCase):
             return dict(rows=n, failed_rows=0, missing_counts={"weight":count})
         self.assertEqual(compare(sample(100,10),sample(200,30))["review"], ["weight"])
         self.assertEqual(compare(sample(100,10),sample(200,20))["review"], [])
+
+    def test_removed_column_is_not_improvement(self):
+        from trends import compare
+        r = audit(StringIO(HEADER+"1,A,1,NO,?\n"))
+        with self.assertRaises(ValueError):
+            compare(r, dict(r, schema=r["schema"][:-1]))
+
+    def test_malformed_quoting(self):
+        import csv
+        with self.assertRaises(csv.Error):
+            audit(StringIO(HEADER+'1,A,1,NO,"bad\n'))

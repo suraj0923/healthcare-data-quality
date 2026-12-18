@@ -1,5 +1,12 @@
 # Healthcare CSV quality gate
 
+[Interactive results](https://suraj0923.github.io/healthcare-data-quality/) · [Dashboard source](docs/index.html)
+
+```mermaid
+flowchart TD
+    CSV --> Schema --> Rules --> Counts --> JSON
+```
+
 Should an incoming batch of hospital encounters proceed to analysis? This Python CLI separates blocking row errors from optional fields that warrant review.
 
 ## Run
@@ -24,3 +31,7 @@ Exit 0 means the batch passed, 1 means the input could not be processed, and 2 m
 [The full report](report.json) shows zero blocking failures in 101,766 rows. Weight was missing in 98,569 encounters, so using complete cases for a weight analysis would retain only 3,197 rows. Check how these records differ before drawing conclusions.
 
 The audit streams rows and stores unique encounter IDs in memory. It does not establish clinical accuracy or correct source records. JSON contains aggregate counts only.
+
+## Verification and container
+
+Run `python3 -m unittest` in the project environment. Build the aggregate dashboard with `docker build -t portfolio-demo .` and start it with `docker run --rm -p 127.0.0.1:8080:8080 portfolio-demo`. Open http://localhost:8080. The image serves only the saved dashboard. Rerunning the analysis does not update the static snapshot.

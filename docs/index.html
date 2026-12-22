@@ -1,26 +1,20 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which fields need attention?</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1040px;background:#f5f6f7;color:#162538;font:16px/1.55 system-ui;padding:3% 5%}nav,footer{display:flex;gap:20px;flex-wrap:wrap;align-items:center;font-size:14px}nav{border-bottom:1px solid #ccd5dd;padding-bottom:18px}nav b{margin-right:auto;letter-spacing:.08em;font-size:12px}a{color:#805114}h1{font:normal clamp(36px,6vw,62px)/1.06 Georgia;letter-spacing:-.04em;margin:40px 0 12px}p{max-width:720px}section,article{background:white;border:1px solid #dbe1e7;border-radius:14px;padding:clamp(12px,3vw,28px);margin:24px 0;overflow:auto}article{margin:0;border-top:4px solid #805114}strong{display:block;font-size:clamp(22px,4vw,36px);color:#805114}small,footer{color:#526277}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:26px 0}input,select,button{max-width:100%;font:inherit;padding:9px;border-radius:7px;border:1px solid #a2acb6;color:inherit;background:white;margin:5px}button{background:#805114;color:white;cursor:pointer}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:10px;text-align:right;border-bottom:1px solid #dee5ed}td:first-child,th:first-child{text-align:left}pre{white-space:pre-wrap;font-size:14px}svg{max-width:580px;width:100%;display:block;margin:auto}h2{font-size:20px}progress{accent-color:#805114;width:100%}footer{padding:18px 0}
-</style><nav><b>MOHAMMED SURAJ SHAIK</b><a href="snapshot.html">More charts</a><a href="https://github.com/suraj0923/healthcare-data-quality">Code ↗</a></nav>
-<h1>Which fields need attention?</h1><p>All required checks passed. Explore how an optional-field missingness policy changes the review queue.</p><section><label>Review at or above <input type="range" id="limit" min="0" max="100" value="25"><b id="label"></b></label><div id="out"></div></section><section><small>Further analysis</small><h2>Did missingness really improve?</h2><p>A field disappearing from the export can mimic an improvement. The comparison stops if the two reports have different columns.</p><a href="https://github.com/suraj0923/healthcare-data-quality/blob/main/trends.py">Inspect the rule ↗</a> · <a href="https://github.com/suraj0923/healthcare-data-quality/actions">Test history</a></section><footer>UCI Diabetes 1999–2008 · Fields with missing values only · <a href="https://github.com/suraj0923">All projects</a></footer>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:960px;background:#f5f6f7;color:#162538;font:16px/1.55 system-ui;padding:20px 16px}a{color:#805114}h1{font:normal 40px/1.1 Georgia}section{background:#fff;border:1px solid #dbe1e7;border-radius:12px;padding:18px;margin:18px 0;overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px;text-align:right;border-bottom:1px solid #dee5ed;overflow-wrap:anywhere}td:first-child,th:first-child{text-align:left}input{max-width:100%;vertical-align:middle}footer{color:#526277;font-size:14px}</style>
+<nav><b>MOHAMMED SURAJ SHAIK</b> · <a href="https://github.com/suraj0923/healthcare-data-quality">Code</a></nav>
+<h1>Which fields need attention?</h1><p id="summary"></p>
+<section><label>Review fields unavailable at or above <input type="range" id="limit" min="0" max="100" value="20"> <b id="label"></b></label><div id="out"></div></section>
+<section><h2>Row and file checks</h2><div id="checks"></div></section>
+<footer>UCI Diabetes 130-US Hospitals, 1999–2008. Aggregate counts only. Passing checks does not show that values are clinically correct.</footer>
 <script>
-const el=id=>document.getElementById(id), pct=x=>(100*x).toFixed(1)+'%', cards=items=>'<div class="grid">'+Object.entries(items).map(([k,v])=>'<article><small>'+k+'</small><strong>'+v+'</strong></article>').join('')+'</div>';
-const table=(headers,rows)=>'<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-const data={
-  "errors": {},
-  "failed_rows": 0,
-  "missing_counts": {
-    "diag_1": 21,
-    "diag_2": 358,
-    "diag_3": 1423,
-    "medical_specialty": 49949,
-    "payer_code": 40256,
-    "race": 2273,
-    "weight": 98569
-  },
-  "passing_rows": 101766,
-  "rows": 101766
-}
-;function render(){const t=+el('limit').value;el('label').textContent=t+'%';const rows=Object.entries(data.missing_counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,n.toLocaleString(),(100*n/data.rows).toFixed(2)+'%',100*n/data.rows>=t?'Review':'Below limit']);el('out').innerHTML=cards({'Encounters':data.rows.toLocaleString(),'Failed rows':data.failed_rows,'Fields to review':rows.filter(r=>r[3]==='Review').length})+table(['Field','Missing','Share','Action'],rows)}
+const d={"schema": ["A1Cresult", "acarbose", "acetohexamide", "admission_source_id", "admission_type_id", "age", "change", "chlorpropamide", "citoglipton", "diabetesMed", "diag_1", "diag_2", "diag_3", "discharge_disposition_id", "encounter_id", "examide", "gender", "glimepiride", "glimepiride-pioglitazone", "glipizide", "glipizide-metformin", "glyburide", "glyburide-metformin", "insulin", "max_glu_serum", "medical_specialty", "metformin", "metformin-pioglitazone", "metformin-rosiglitazone", "miglitol", "nateglinide", "num_lab_procedures", "num_medications", "num_procedures", "number_diagnoses", "number_emergency", "number_inpatient", "number_outpatient", "patient_nbr", "payer_code", "pioglitazone", "race", "readmitted", "repaglinide", "rosiglitazone", "time_in_hospital", "tolazamide", "tolbutamide", "troglitazone", "weight"], "rows": 101766, "failed_rows": 0, "status": "warn", "errors": {}, "warnings": {}, "missing_counts": {"diag_1": 21, "diag_2": 358, "diag_3": 1423, "medical_specialty": 49949, "payer_code": 40256, "race": 2273, "weight": 98569}, "hidden_missing_counts": {"A1Cresult": 84748, "admission_source_id": 7067, "admission_type_id": 10396, "discharge_disposition_id": 4680, "gender": 3, "max_glu_serum": 96420}, "constant_columns": ["citoglipton", "examide"]}, meaning={"A1Cresult": "test not recorded", "max_glu_serum": "test not recorded", "gender": "unknown", "admission_type_id": "unavailable or unmapped code", "discharge_disposition_id": "unavailable or unmapped code", "admission_source_id": "unavailable or unmapped code"};
+const el=id=>document.getElementById(id);
+const num=n=>n.toLocaleString('en-US');
+const table=(h,rows)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+const fields=d.schema.map(k=>{const m=d.missing_counts[k]||0,h=d.hidden_missing_counts[k]||0;return{k,m,h,share:100*(m+h)/d.rows}}).filter(f=>f.m+f.h>0).sort((a,b)=>b.share-a.share);
+el('summary').textContent=num(d.rows)+' encounters. '+num(d.failed_rows)+' failed a blocking rule. Overall result: '+d.status.toUpperCase()+'.';
+function render(){const t=+el('limit').value;el('label').textContent=t+'%';
+el('out').innerHTML='<p>'+fields.filter(f=>f.share>=t).length+' fields to review</p>'+table(['Field','Blank or ?','Coded unknown or not recorded','Unavailable','Action'],fields.map(f=>[f.k,num(f.m),num(f.h)+(f.h?' ('+meaning[f.k]+')':''),f.share.toFixed(2)+'%',f.share>=t?'Review':'Below limit']))}
 el('limit').oninput=render;render();
+const list=o=>Object.entries(o).map(([k,v])=>[k,num(v)]);
+el('checks').innerHTML=table(['Check','Rows'],[...list(d.errors),...list(d.warnings)].length?[...list(d.errors),...list(d.warnings)]:[['No row rule was violated','0']])+'<p>Columns that never change: '+(d.constant_columns.join(', ')||'none')+'.</p>';
 </script></html>

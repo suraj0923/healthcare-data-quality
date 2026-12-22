@@ -1,6 +1,335 @@
 {
+  "constant_columns": [
+    "citoglipton",
+    "examide"
+  ],
+  "distributions": {
+    "A1Cresult": {
+      ">7": 3812,
+      ">8": 8216,
+      "None": 84748,
+      "Norm": 4990
+    },
+    "admission_source_id": {
+      "1": 29565,
+      "10": 8,
+      "11": 2,
+      "13": 1,
+      "14": 2,
+      "17": 6781,
+      "2": 1104,
+      "20": 161,
+      "22": 12,
+      "25": 2,
+      "3": 187,
+      "4": 3187,
+      "5": 855,
+      "6": 2264,
+      "7": 57494,
+      "8": 16,
+      "9": 125
+    },
+    "admission_type_id": {
+      "1": 53990,
+      "2": 18480,
+      "3": 18869,
+      "4": 10,
+      "5": 4785,
+      "6": 5291,
+      "7": 21,
+      "8": 320
+    },
+    "age": {
+      "[0-10)": 161,
+      "[10-20)": 691,
+      "[20-30)": 1657,
+      "[30-40)": 3775,
+      "[40-50)": 9685,
+      "[50-60)": 17256,
+      "[60-70)": 22483,
+      "[70-80)": 26068,
+      "[80-90)": 17197,
+      "[90-100)": 2793
+    },
+    "change": {
+      "Ch": 47011,
+      "No": 54755
+    },
+    "diabetesMed": {
+      "No": 23403,
+      "Yes": 78363
+    },
+    "discharge_disposition_id": {
+      "1": 60234,
+      "10": 6,
+      "11": 1642,
+      "12": 3,
+      "13": 399,
+      "14": 372,
+      "15": 63,
+      "16": 11,
+      "17": 14,
+      "18": 3691,
+      "19": 8,
+      "2": 2128,
+      "20": 2,
+      "22": 1993,
+      "23": 412,
+      "24": 48,
+      "25": 989,
+      "27": 5,
+      "28": 139,
+      "3": 13954,
+      "4": 815,
+      "5": 1184,
+      "6": 12902,
+      "7": 623,
+      "8": 108,
+      "9": 21
+    },
+    "gender": {
+      "Female": 54708,
+      "Male": 47055,
+      "Unknown/Invalid": 3
+    },
+    "insulin": {
+      "Down": 12218,
+      "No": 47383,
+      "Steady": 30849,
+      "Up": 11316
+    },
+    "max_glu_serum": {
+      ">200": 1485,
+      ">300": 1264,
+      "None": 96420,
+      "Norm": 2597
+    },
+    "race": {
+      "?": 2273,
+      "AfricanAmerican": 19210,
+      "Asian": 641,
+      "Caucasian": 76099,
+      "Hispanic": 2037,
+      "Other": 1506
+    },
+    "readmitted": {
+      "<30": 11357,
+      ">30": 35545,
+      "NO": 54864
+    }
+  },
   "errors": {},
   "failed_rows": 0,
+  "fields": {
+    "A1Cresult": {
+      "completeness": 0.1672,
+      "status": "warn"
+    },
+    "acarbose": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "acetohexamide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "admission_source_id": {
+      "completeness": 0.9306,
+      "status": "pass"
+    },
+    "admission_type_id": {
+      "completeness": 0.8978,
+      "status": "pass"
+    },
+    "age": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "change": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "chlorpropamide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "citoglipton": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "diabetesMed": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "diag_1": {
+      "completeness": 0.9998,
+      "status": "pass"
+    },
+    "diag_2": {
+      "completeness": 0.9965,
+      "status": "pass"
+    },
+    "diag_3": {
+      "completeness": 0.986,
+      "status": "pass"
+    },
+    "discharge_disposition_id": {
+      "completeness": 0.954,
+      "status": "pass"
+    },
+    "encounter_id": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "examide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "gender": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "glimepiride": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "glimepiride-pioglitazone": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "glipizide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "glipizide-metformin": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "glyburide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "glyburide-metformin": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "insulin": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "max_glu_serum": {
+      "completeness": 0.0525,
+      "status": "warn"
+    },
+    "medical_specialty": {
+      "completeness": 0.5092,
+      "status": "warn"
+    },
+    "metformin": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "metformin-pioglitazone": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "metformin-rosiglitazone": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "miglitol": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "nateglinide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "num_lab_procedures": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "num_medications": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "num_procedures": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "number_diagnoses": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "number_emergency": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "number_inpatient": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "number_outpatient": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "patient_nbr": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "payer_code": {
+      "completeness": 0.6044,
+      "status": "warn"
+    },
+    "pioglitazone": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "race": {
+      "completeness": 0.9777,
+      "status": "pass"
+    },
+    "readmitted": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "repaglinide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "rosiglitazone": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "time_in_hospital": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "tolazamide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "tolbutamide": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "troglitazone": {
+      "completeness": 1.0,
+      "status": "pass"
+    },
+    "weight": {
+      "completeness": 0.0314,
+      "status": "warn"
+    }
+  },
+  "hidden_missing_counts": {
+    "A1Cresult": 84748,
+    "admission_source_id": 7067,
+    "admission_type_id": 10396,
+    "discharge_disposition_id": 4680,
+    "gender": 3,
+    "max_glu_serum": 96420
+  },
   "missing_counts": {
     "diag_1": 21,
     "diag_2": 358,
@@ -10,8 +339,52 @@
     "race": 2273,
     "weight": 98569
   },
+  "numeric": {
+    "num_lab_procedures": {
+      "max": 132,
+      "mean": 43.0956,
+      "min": 1
+    },
+    "num_medications": {
+      "max": 81,
+      "mean": 16.0218,
+      "min": 1
+    },
+    "num_procedures": {
+      "max": 6,
+      "mean": 1.3397,
+      "min": 0
+    },
+    "number_diagnoses": {
+      "max": 16,
+      "mean": 7.4226,
+      "min": 1
+    },
+    "number_emergency": {
+      "max": 76,
+      "mean": 0.1978,
+      "min": 0
+    },
+    "number_inpatient": {
+      "max": 21,
+      "mean": 0.6356,
+      "min": 0
+    },
+    "number_outpatient": {
+      "max": 42,
+      "mean": 0.3694,
+      "min": 0
+    },
+    "time_in_hospital": {
+      "max": 14,
+      "mean": 4.396,
+      "min": 1
+    }
+  },
   "passing_rows": 101766,
   "rows": 101766,
+  "rules_skipped_for_absent_columns": [],
+  "rules_version": 2,
   "schema": [
     "A1Cresult",
     "acarbose",
@@ -63,5 +436,7 @@
     "tolbutamide",
     "troglitazone",
     "weight"
-  ]
+  ],
+  "status": "warn",
+  "warnings": {}
 }

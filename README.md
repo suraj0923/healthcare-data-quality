@@ -15,31 +15,52 @@ Use Python 3.10+ and extract diabetic_data.csv from [UCI Diabetes 130-US Hospita
 
 ```sh
 python3 -m unittest
-python3 audit.py /path/to/diabetic_data.csv > report.json
+python3 audit.py /path/to/diabetic_data.csv > report.json   # optional second argument: rules file
+python3 report.py                                           # rebuilds docs/index.html
 ```
 
-Exit 0 means the batch passed, 1 means the input could not be processed, and 2 means at least one row failed. Run without redirection to inspect JSON in Terminal.
+Each report has a status: **pass**, **warn** (nothing blocks, but review is needed) or **fail** (at least one row broke a blocking rule). Exit 0 means pass or warn, 1 means the input could not be processed, 2 means fail.
 
 ## Rules
 
+Checks live in [rules.json](rules.json), so they can change without editing code.
+
 - Reject empty files, malformed row widths and missing or duplicate headers.
-- Flag missing encounter or patient keys, repeated encounter keys after the first occurrence, stays outside 1–14 whole days and outcomes outside NO, <30 and >30.
-- Count each affected row once even if multiple rules fail. Count blanks and question marks separately by column in the missingness profile. Preserve literal None categories.
+- Block rows with missing or repeated keys, out-of-range whole numbers, categories outside the allowed list, or a readmission recorded after death.
+- Warn when insulin fields disagree with the medication-change or diabetes-medication flags.
+- Count coded unknowns (such as admission type 5, 6 or 8) and unrecorded lab tests separately from blanks and `?`. The source values are not altered.
+- Flag fields unavailable in 20% or more of rows, and columns that never change.
+- Count each failed row once even if several rules fail. Columns absent from a file are listed as skipped.
 
 ## Findings
 
-[The full report](report.json) shows zero blocking failures in 101,766 rows. Weight was missing in 98,569 encounters, so using complete cases for a weight analysis would retain only 3,197 rows. Check how these records differ before drawing conclusions.
+On 101,766 rows, [the full report](report.json) shows **zero blocking failures but an overall warn**:
 
-The audit streams rows and stores unique encounter IDs in memory. It does not establish clinical accuracy or correct source records. JSON contains aggregate counts only.
+| Field | Unavailable | How it is recorded |
+|---|---:|---|
+| weight | 96.9% | `?` |
+| max_glu_serum | 94.7% | `None` (test not recorded) |
+| A1Cresult | 83.3% | `None` (test not recorded) |
+| medical_specialty | 49.1% | `?` |
+| payer_code | 39.6% | `?` |
 
-## Verification and container
+The first version of this audit did not count the two lab fields as unavailable. `examide` and `citoglipton` hold a single value throughout. An unrecorded test is not necessarily an error: it may not have been ordered.
 
-Run `python3 -m unittest` in the project environment. Build the aggregate dashboard with `docker build -t portfolio-demo .` and start it with `docker run --rm -p 127.0.0.1:8080:8080 portfolio-demo`. Open http://localhost:8080. The image serves a browser application and aggregate snapshots. Regenerating analysis files does not automatically refresh the embedded data.
+The audit streams rows and stores unique encounter IDs in memory. It does not establish clinical accuracy or correct source records. JSON contains aggregate counts and category names only.
 
 ## Batch regression check
 
-Run `python trends.py previous.json current.json` on two audit reports with the same schema. Exit 2 flags a missingness increase of five percentage points or more, or an increase in the number of failed rows. The latter is sensitive to volume. Inspect changes in source coverage before escalating.
+Run `python3 trends.py previous.json current.json` on two reports from the same rules and columns. Exit 2 flags any of:
 
-### Detect schema changes before comparing batches
+- unavailability up five percentage points or more
+- more failed rows (sensitive to volume)
+- a category distribution shift (PSI of 0.2 or more, a rule of thumb)
+- a category not seen in the previous batch
+- a row count change of 50% or more
 
-Reports now contain sorted column names. A removed optional column must never look like a drop to zero missing values. Regenerate both reports with the current audit tool before running trends.py. Malformed quoting, blank headers and padded headers stop processing. Only use non-sensitive column names.
+Changed columns or rules stop the comparison, because a removed column must never look like an improvement.
+
+## Verification and container
+
+Run `python3 -m unittest` in the project environment. Build the aggregate dashboard with `docker build -t portfolio-demo .` and start it with `docker run --rm -p 127.0.0.1:8080:8080 portfolio-demo`. Open http://localhost:8080. The image serves a browser application and aggregate snapshots. Run `report.py` to refresh the data embedded in the main dashboard.
+
